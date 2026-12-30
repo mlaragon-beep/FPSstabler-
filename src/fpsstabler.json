@@ -1,0 +1,22 @@
+{
+  "name": "FPSstabler",
+  "description": "Cuts frame-time spikes: culling, particle control, adaptive recovery, 1% low dashboard and A/B benchmark.",
+  "version": "1.0.0",
+  "author": "FPSstabler",
+  "target": ["client"],
+  "settings": [
+    {"type": "header", "label": "Optimization"},
+    {"id": "enabled", "type": "toggle", "label": "Enable optimizations", "default": true},
+    {"id": "profile", "type": "choice", "label": "Profile", "default": "Balanced",
+     "choices": [{"value": "Balanced", "label": "Balanced"}, {"value": "LowLatency", "label": "Low-Latency"}, {"value": "Extreme", "label": "Extreme Performance"}]},
+    {"id": "adaptive", "type": "toggle", "label": "Adaptive recovery", "default": true, "description": "Reduce more while spikes are frequent, restore when calm."},
+    {"id": "cull_entities", "type": "toggle", "label": "Entity culling", "default": true},
+    {"id": "cull_blocks", "type": "toggle", "label": "Block entity culling", "default": true, "description": "Chests, signs, heads."},
+    {"id": "particles", "type": "toggle", "label": "Particle reduction", "default": true},
+    {"id": "terrain_chunks", "type": "integer", "label": "Terrain draw limit (Extreme only)", "default": 10, "min": 0, "max": 32, "step": 1, "unit": "chunks", "description": "0 draws all terrain. Far terrain is not drawn; it stays loaded."},
+    {"type": "header", "label": "Monitoring"},
+    {"id": "overlay", "type": "toggle", "label": "Show dashboard", "default": true},
+    {"id": "benchmark", "type": "button", "label": "Start A/B benchmark (77 s)"},
+    {"type": "label", "label": "Close the menu after pressing. It compares optimizations OFF and ON."}
+  ]
+}
